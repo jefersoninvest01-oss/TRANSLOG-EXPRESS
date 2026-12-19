@@ -1,8 +1,8 @@
 # 🚛 TransLog Express — Plataforma de Logística, Simulação de Frete & Gestão de Frota
 
-Aplicação web desenvolvida para apresentação de serviços de transporte de cargas, simulação interativa de rotas rodoviárias e rodofluviais nas 27 Unidades Federativas do Brasil e gerenciamento operacional de motoristas.
+Aplicação web desenvolvida para apresentação de serviços de transporte de cargas, simulação interativa de rotas rodoviárias (11 cidades) e rodofluviais (5 portos) selecionadas e gerenciamento operacional de motoristas.
 
-Acesse o projeto online: [ https://jefersoninvest01-oss.github.io/ProjetoTransporte/](https://jefersoninvest01-oss.github.io/TRANSLOG-EXPRESS/)
+Acesse o projeto online: [https://jefersoninvest01-oss.github.io/TRANSLOG-EXPRESS/](https://jefersoninvest01-oss.github.io/TRANSLOG-EXPRESS/)
 
 ---
 
@@ -18,9 +18,9 @@ Acesse o projeto online: [ https://jefersoninvest01-oss.github.io/ProjetoTranspo
 - **Simulador Cartográfico Real:**
   - **Modal Rodoviário:** Integração com mapa interativo ([OpenStreetMap](https://www.openstreetmap.org/)) e cálculo de rotas reais por rodovias via API OSRM.
   - **Modal Rodofluvial:** Simulação integrada de transporte rodoviário e fluvial atendendo polos da Região Norte (AM, PA, RO, AP).
-- **Cálculo Tarifário Detalhado:** Estimativa baseada na distância real (km) entre estados, peso bruto, seguro obrigatório (**Ad Valorem + GRIS**), pedágios e prazo de entrega em dias úteis.
+- **Cálculo Tarifário Detalhado:** Estimativa baseada na distância real (km) entre estados, peso bruto, estimativas de **Ad Valorem + GRIS**, pedágios e prazo de entrega em dias úteis.
 - **Painel Gerenciador de Motoristas (CRUD + LocalStorage):** Cadastro de condutores (CNH, placa, veículo e rota), filtros por disponibilidade (*Disponível*, *Em Rota*, *Manutenção*) e indicadores rápidos (KPIs) da frota.
-- **Rastreamento de Cargas:** Consulta rápida em tempo real com códigos de demonstração (`TL1001BR` e `TL2026BA`).
+- **Rastreamento de Cargas:** Consulta demonstrativa com códigos de demonstração (`TL1001BR` e `TL2026BA`).
 - **Canais de Atendimento Integrados:** Envio real de cotações e chamados de suporte por e-mail via API e botão flutuante para contato direto no WhatsApp.
 
 ---
@@ -51,7 +51,7 @@ ProjetoTransporte/
 │   └── preview.jpg        # Mockup das versões Desktop e Mobile
 ├── index.html             # Estrutura semântica da aplicação
 ├── styles.css             # Estilização temática e responsividade
-├── scripts.js             # Lógica de frete, mapa, rastreio e motoristas
+├── scripts.js             # Painel de motoristas (CRUD + localStorage)
 └── README.md              # Documentação do projeto
 ```
 
@@ -61,10 +61,10 @@ ProjetoTransporte/
 
 1. Clone o repositório ou baixe os arquivos:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/jefersoninvest01-oss/TRANSLOG-EXPRESS.git
    ```
 2. Acesse a pasta do projeto:
    ```bash
-   cd ProjetoTransporte
+   cd TRANSLOG-EXPRESS
    ```
 3. Abra a pasta no **VS Code** e inicie com a extensão **Live Server** (clique com o botão direito em `index.html` ➔ *Open with Live Server*) para habilitar o envio de e-mails e o carregamento das rotas no mapa.

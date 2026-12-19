@@ -1,129 +1,64 @@
-
-const MOTORISTAS_INICIAIS = [
-    {
-        id: 1,
-        nome: 'Marcos Vinícius Oliveira',
-        cnh: 'E',
-        placa: 'PKX4A82',
-        veiculo: 'Carreta Baú / Sider',
-        rota: 'Salvador (BA) ➔ São Paulo (SP)',
-        status: 'Em Rota'
-    },
-    {
-        id: 2,
-        nome: 'Roberto Almeida Costa',
-        cnh: 'D',
-        placa: 'JKL9D14',
-        veiculo: 'Caminhão Truck',
-        rota: 'Base Feira de Santana (BA)',
-        status: 'Disponível'
-    },
-    {
-        id: 3,
-        nome: 'Antônio Carlos Ferreira',
-        cnh: 'E',
-        placa: 'QWE7B55',
-        veiculo: 'Carreta Baú / Sider',
-        rota: 'Belém (PA) ➔ Manaus (AM)',
-        status: 'Em Rota'
-    }
+'use strict';
+const MOTORISTAS_INICIAIS=[
+ {id:1,nome:'Marcos Vinícius Oliveira',cnh:'E',placa:'PKX4A82',veiculo:'Carreta Baú / Sider',rota:'Salvador (BA) ➔ São Paulo (SP)',status:'Em Rota'},
+ {id:2,nome:'Roberto Almeida Costa',cnh:'D',placa:'JKL9D14',veiculo:'Caminhão Truck',rota:'Base Feira de Santana (BA)',status:'Disponível'},
+ {id:3,nome:'Antônio Carlos Ferreira',cnh:'E',placa:'QWE7B55',veiculo:'Carreta Baú / Sider',rota:'Belém (PA) ➔ Manaus (AM)',status:'Em Rota'}
 ];
-
-let motoristas = JSON.parse(localStorage.getItem('translog_motoristas')) || MOTORISTAS_INICIAIS;
-
-function salvarMotoristas() {
-    localStorage.setItem('translog_motoristas', JSON.stringify(motoristas));
+const STATUS_VALIDOS=['Disponível','Em Rota','Manutenção'];
+const CNH_VALIDAS=['A','B','C','D','E'];
+function textoSeguro(v,max){return String(v??'').trim().slice(0,max);}
+function normalizarMotorista(m){
+ if(!m||typeof m!=='object')return null;
+ const nome=textoSeguro(m.nome,80),placa=textoSeguro(m.placa,8).toUpperCase(),rota=textoSeguro(m.rota,120);
+ if(!nome||!placa||!rota)return null;
+ return{id:Number.isFinite(+m.id)?+m.id:Date.now()+Math.random(),nome,cnh:CNH_VALIDAS.includes(m.cnh)?m.cnh:'D',placa,veiculo:textoSeguro(m.veiculo,60)||'Caminhão Truck',rota,status:STATUS_VALIDOS.includes(m.status)?m.status:'Disponível'};
 }
-
-function renderizarMotoristas() {
-    const container = document.getElementById('lista-motoristas');
-    const filtro = document.getElementById('filtro-status')?.value || 'Todos';
-    if (!container) return;
-
-
-    document.getElementById('kpi-total').textContent = motoristas.length;
-    document.getElementById('kpi-disponiveis').textContent = motoristas.filter(m => m.status === 'Disponível').length;
-    document.getElementById('kpi-em-rota').textContent = motoristas.filter(m => m.status === 'Em Rota').length;
-
-    const filtrados = filtro === 'Todos'
-        ? motoristas
-        : motoristas.filter(m => m.status === filtro);
-
-    if (filtrados.length === 0) {
-        container.innerHTML = `<p style="color: #64748B; text-align: center; padding: 20px;">Nenhum motorista encontrado neste filtro.</p>`;
-        return;
-    }
-
-    container.innerHTML = filtrados.map(mot => {
-        const classeStatus = mot.status === 'Disponível'
-            ? 'status-disponivel'
-            : mot.status === 'Em Rota'
-                ? 'status-rota'
-                : 'status-manutencao';
-
-        return `
-            <div class="motorista-item">
-                <div>
-                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-                        <strong style="color: #0F172A; font-size: 16px;">${mot.nome}</strong>
-                        <span class="status-pill ${classeStatus}">${mot.status}</span>
-                    </div>
-                    <p style="font-size: 13px; color: #475569;">
-                        CNH <strong>${mot.cnh}</strong> • ${mot.veiculo} • Placa: <strong>${mot.placa}</strong>
-                    </p>
-                    <p style="font-size: 13px; color: #64748B;">📍 ${mot.rota}</p>
-                </div>
-
-                <div style="display: flex; gap: 6px;">
-                    <button type="button" class="btn-acao-mot" onclick="alternarStatusMotorista(${mot.id})" title="Mudar Status">
-                        🔄 Status
-                    </button>
-                    <button type="button" class="btn-acao-mot" onclick="removerMotorista(${mot.id})" style="color: #DC2626;" title="Excluir">
-                        🗑️
-                    </button>
-                </div>
-            </div>
-        `;
-    }).join('');
+function carregarMotoristas(){
+ try{const bruto=JSON.parse(localStorage.getItem('translog_motoristas'));if(Array.isArray(bruto)){const limpos=bruto.map(normalizarMotorista).filter(Boolean);if(limpos.length)return limpos;}}catch(e){console.warn('Motoristas salvos inválidos; usando demonstração.');}
+ return MOTORISTAS_INICIAIS.map(normalizarMotorista);
 }
-
-function alternarStatusMotorista(id) {
-    const ordemStatus = ['Disponível', 'Em Rota', 'Manutenção'];
-    motoristas = motoristas.map(mot => {
-        if (mot.id === id) {
-            const proximoIndice = (ordemStatus.indexOf(mot.status) + 1) % ordemStatus.length;
-            return { ...mot, status: ordemStatus[proximoIndice] };
-        }
-        return mot;
-    });
-    salvarMotoristas();
-    renderizarMotoristas();
+let motoristas=carregarMotoristas();
+function salvarMotoristas(){try{localStorage.setItem('translog_motoristas',JSON.stringify(motoristas));}catch(e){console.warn('Não foi possível salvar neste navegador.');}}
+function el(tag,classe,texto){const n=document.createElement(tag);if(classe)n.className=classe;if(texto!==undefined)n.textContent=texto;return n;}
+function renderizarMotoristas(){
+ const container=document.getElementById('lista-motoristas');if(!container)return;
+ const filtro=document.getElementById('filtro-status')?.value||'Todos';
+ const set=(id,v)=>{const n=document.getElementById(id);if(n)n.textContent=String(v);};
+ set('kpi-total',motoristas.length);set('kpi-disponiveis',motoristas.filter(m=>m.status==='Disponível').length);set('kpi-em-rota',motoristas.filter(m=>m.status==='Em Rota').length);
+ const filtrados=filtro==='Todos'?motoristas:motoristas.filter(m=>m.status===filtro);
+ container.replaceChildren();
+ if(!filtrados.length){const p=el('p','','Nenhum motorista encontrado neste filtro.');p.style.cssText='color:#64748B;text-align:center;padding:20px';container.append(p);return;}
+ for(const mot of filtrados){
+  const item=el('div','motorista-item'),info=el('div'),linha=el('div');
+  linha.style.cssText='display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap';
+  const nome=el('strong','',mot.nome);nome.style.cssText='color:#0F172A;font-size:16px';
+  const classe=mot.status==='Disponível'?'status-disponivel':mot.status==='Em Rota'?'status-rota':'status-manutencao';
+  linha.append(nome,el('span','status-pill '+classe,mot.status));
+  const detalhe=el('p','',`CNH ${mot.cnh} • ${mot.veiculo} • Placa: ${mot.placa}`);detalhe.style.cssText='font-size:13px;color:#475569';
+  const rota=el('p','',`📍 ${mot.rota}`);rota.style.cssText='font-size:13px;color:#64748B';
+  info.append(linha,detalhe,rota);
+  const acoes=el('div');acoes.style.cssText='display:flex;gap:6px';
+  const btnStatus=el('button','btn-acao-mot','🔄 Status');btnStatus.type='button';btnStatus.title='Mudar status';
+  btnStatus.addEventListener('click',()=>alternarStatusMotorista(mot.id));
+  const btnExcluir=el('button','btn-acao-mot','🗑️');btnExcluir.type='button';btnExcluir.title='Excluir';btnExcluir.style.color='#DC2626';
+  btnExcluir.addEventListener('click',()=>removerMotorista(mot.id));
+  acoes.append(btnStatus,btnExcluir);item.append(info,acoes);container.append(item);
+ }
 }
-
-function removerMotorista(id) {
-    motoristas = motoristas.filter(mot => mot.id !== id);
-    salvarMotoristas();
-    renderizarMotoristas();
+function alternarStatusMotorista(id){
+ motoristas=motoristas.map(m=>m.id===id?{...m,status:STATUS_VALIDOS[(STATUS_VALIDOS.indexOf(m.status)+1)%STATUS_VALIDOS.length]}:m);
+ salvarMotoristas();renderizarMotoristas();
 }
-
-document.getElementById('form-motorista')?.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    const novoMotorista = {
-        id: Date.now(),
-        nome: document.getElementById('mot-nome').value.trim(),
-        cnh: document.getElementById('mot-cnh').value,
-        placa: document.getElementById('mot-placa').value.trim().toUpperCase(),
-        veiculo: document.getElementById('mot-veiculo').value,
-        rota: document.getElementById('mot-rota').value.trim(),
-        status: 'Disponível'
-    };
-
-    motoristas.unshift(novoMotorista);
-    salvarMotoristas();
-    renderizarMotoristas();
-    this.reset();
+function removerMotorista(id){
+ const mot=motoristas.find(m=>m.id===id);if(!mot)return;
+ if(!window.confirm(`Excluir o motorista ${mot.nome}?`))return;
+ motoristas=motoristas.filter(m=>m.id!==id);salvarMotoristas();renderizarMotoristas();
+}
+document.getElementById('form-motorista')?.addEventListener('submit',function(e){
+ e.preventDefault();
+ const novo=normalizarMotorista({id:Date.now(),nome:document.getElementById('mot-nome').value,cnh:document.getElementById('mot-cnh').value,placa:document.getElementById('mot-placa').value,veiculo:document.getElementById('mot-veiculo').value,rota:document.getElementById('mot-rota').value,status:'Disponível'});
+ if(!novo){window.alert('Preencha nome, placa e rota.');return;}
+ motoristas.unshift(novo);salvarMotoristas();renderizarMotoristas();this.reset();
 });
-
-
-document.addEventListener('DOMContentLoaded', renderizarMotoristas);
+document.getElementById('filtro-status')?.addEventListener('change',renderizarMotoristas);
+document.addEventListener('DOMContentLoaded',renderizarMotoristas);

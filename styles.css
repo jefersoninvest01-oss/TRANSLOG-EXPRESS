@@ -844,3 +844,11 @@ textarea:focus {
         min-height: 320px;
     }
 }
+.motoristas-section{padding:72px 0}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:24px 0}
+.motorista-form,.motorista-filtro{max-width:820px;margin:0 auto 20px}
+.lista-motoristas{display:grid;gap:12px;max-width:820px;margin:0 auto}
+.motorista-item{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px}
+.status-pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#e2e8f0;color:#0f172a}
+.status-disponivel{background:#dcfce7}.status-rota{background:#dbeafe}.status-manutencao{background:#fef3c7}
+.btn-acao-mot{cursor:pointer;border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:8px 11px;font-weight:600}

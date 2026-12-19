@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="TransLog Express — Transporte rodoviário, rodofluvial e gestão inteligente de frotas em todo o Brasil.">
+        content="TransLog Express — Transporte rodoviário, rodofluvial e gestão demonstrativa de frotas em rotas selecionadas do Brasil.">
     <title>TransLog Express | Logística de Alta Performance & Gestão de Frota</title>
 
 
@@ -45,7 +45,8 @@
 
             <nav class="nav-links" id="navLinks">
                 <a href="#inicio">Início</a>
-                <a href="#rastreio">Rastreio Satelital</a>
+                <a href="#rastreio">Rastreio Demo</a>
+                <a href="#motoristas">Motoristas</a>
                 <a href="#servicos">Operações</a>
                 <a href="#simulador">Simulador Cartográfico</a>
                 <a href="#contato">Fale Conosco</a>
@@ -60,14 +61,13 @@
                 <div class="selo-destaque">
                     <div class="selo-icon">🏆</div>
                     <div class="selo-text">
-                        <strong>PRÊMIO TOP LOGÍSTICA 2026</strong>
-                        <span>Destaque Ouro em Gestão Inteligente e Monitoramento Rodoviário</span>
+                        <strong>PLATAFORMA DEMONSTRATIVA</strong>
+                        <span>Simulação de rotas, custos estimados e gestão de motoristas</span>
                     </div>
                 </div>
 
                 <h1>Logística de luxo e precisão conectando todo o Brasil.</h1>
-                <p>Operação rodoviária e rodofluvial de alta performance com telemetria contínua, seguro integral de
-                    carga e traçado de rotas em tempo real.</p>
+                <p>Apresentação rodoviária e rodofluvial com simulador de rotas, custos estimados e painel demonstrativo de motoristas.</p>
                 <div class="hero-buttons">
                     <a href="#simulador" class="btn-primary">⚡ Simular Rota no Mapa Real</a>
                     <a href="https://wa.me/5571984765758?text=Quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20!"
@@ -80,12 +80,12 @@
         <section id="rastreio" class="rastreio-bar">
             <div class="container rastreio-box">
                 <div class="rastreio-info">
-                    <h2>Rastreamento em Tempo Real</h2>
-                    <p>Códigos ativos para teste: <strong>TL1001BR</strong> ou <strong>TL2026BA</strong></p>
+                    <h2>Rastreamento Demonstrativo</h2>
+                    <p>Códigos de demonstração para teste: <strong>TL1001BR</strong> ou <strong>TL2026BA</strong></p>
                 </div>
 
                 <div class="rastreio-form">
-                    <input type="text" id="codigo-rastreio" placeholder="Digite o código (Ex: TL1001BR)">
+                    <input type="text" id="codigo-rastreio" maxlength="20" autocomplete="off" placeholder="Digite o código (Ex: TL1001BR)">
                     <button type="button" class="btn-primary" onclick="executarRastreio()">Rastrear</button>
                 </div>
 
@@ -98,9 +98,9 @@
             <div class="container">
                 <div class="section-header">
                     <span class="badge">Malha Cartográfica OpenStreetMap + Roteamento OSRM</span>
-                    <h2 class="section-title">Simulador de Rotas Reais & Custos Operacionais</h2>
+                    <h2 class="section-title">Simulador de Rotas & Custos Estimados</h2>
                     <p class="section-subtitle">Traçado geográfico real sobre as rodovias federais (BRs) e hidrovias
-                        fluviais com cálculo exato de asfalto.</p>
+                        fluviais com estimativa de distância e custos. Valores finais dependem de cotação.</p>
                 </div>
 
                 <div class="simulador-layout">
@@ -134,12 +134,12 @@
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="pesoCarga">Peso Total da Carga (kg)</label>
-                                    <input type="number" id="pesoCarga" value="1500" min="1" step="any" required>
+                                    <input type="number" id="pesoCarga" value="1500" min="1" max="100000" step="any" required>
                                 </div>
 
                                 <div class="form-group">
                                     <label for="valorCarga">Valor Declarado na NF (R$)</label>
-                                    <input type="number" id="valorCarga" value="38000" min="100" step="any" required>
+                                    <input type="number" id="valorCarga" value="38000" min="100" max="100000000" step="any" required>
                                 </div>
                             </div>
 
@@ -152,8 +152,7 @@
                                 </select>
                             </div>
 
-                            <button type="submit" class="btn-primary btn-block">⚡ Gerar Extrato Tarifário
-                                Oficial</button>
+                            <button type="submit" class="btn-primary btn-block">⚡ Gerar Extrato Tarifário Estimado</button>
                         </form>
                     </div>
 
@@ -162,7 +161,7 @@
                         <div class="mapa-hud">
                             <span class="hud-item" id="hudModal">MODAL: RODOVIÁRIO (ROTA REAL BR)</span>
                             <span class="hud-item" id="hudKm">TRAÇANDO ASFALTO...</span>
-                            <span class="hud-item status-live">● GPS ATIVO</span>
+                            <span class="hud-item status-live">● MAPA DEMONSTRATIVO</span>
                         </div>
                         <div id="mapaLogistica"></div>
                     </div>
@@ -174,12 +173,12 @@
                     <div class="extrato-grid">
 
                         <div class="extrato-telemetria">
-                            <span class="badge">Telemetria de Trânsito</span>
+                            <span class="badge">Resumo Estimado da Rota</span>
                             <h3 id="resTituloRota">São Paulo (SP) ➔ Salvador (BA)</h3>
 
                             <div class="telemetria-cards">
                                 <div class="tele-card">
-                                    <span>Distância Real</span>
+                                    <span>Distância Estimada</span>
                                     <strong id="cardDistancia">0 km</strong>
                                 </div>
                                 <div class="tele-card">
@@ -191,14 +190,14 @@
                                     <strong id="cardPedagios">0 postos</strong>
                                 </div>
                                 <div class="tele-card">
-                                    <span>Compensação Ambiental</span>
-                                    <strong id="cardCarbono" style="color: var(--neon-green);">100% Compensado</strong>
+                                    <span>Natureza dos Valores</span>
+                                    <strong id="cardCarbono" style="color: var(--neon-green);">Estimativa</strong>
                                 </div>
                             </div>
                         </div>
 
                         <div class="extrato-financeiro">
-                            <h4>Demonstrativo Tarifário Oficial</h4>
+                            <h4>Demonstrativo Tarifário Estimado</h4>
                             <table class="tabela-custos">
                                 <tbody>
                                     <tr>
@@ -226,14 +225,15 @@
 
                             <form class="form-disparo-email" action="https://api.web3forms.com/submit" method="POST">
                                 <input type="hidden" name="access_key" value="47b2d5b5-74e0-4f42-8499-b7408c00efed">
-                                <input type="hidden" name="subject" value="Nova Cotação de Frete Gerada - TransLog">
+                                <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+                    <input type="hidden" name="subject" value="Nova Cotação de Frete Gerada - TransLog">
                                 <input type="hidden" name="detalhes_da_rota" id="hiddenCotacaoDados" value="">
 
                                 <div class="form-row">
-                                    <input type="text" name="nome" placeholder="Seu Nome / Razão Social" required>
-                                    <input type="email" name="email" placeholder="Seu melhor e-mail" required>
+                                    <input type="text" name="nome" placeholder="Seu Nome / Razão Social" maxlength="120" autocomplete="name" required>
+                                    <input type="email" name="email" placeholder="Seu melhor e-mail" maxlength="160" autocomplete="email" required>
                                 </div>
-                                <button type="submit" class="btn-primary btn-block">📩 Formalizar e Receber Proposta no
+                                <button type="submit" class="btn-primary btn-block">📩 Solicitar Proposta no
                                     E-mail</button>
                             </form>
                         </div>
@@ -251,7 +251,7 @@
                     <span class="badge">Capilaridade Logística</span>
                     <h2 class="section-title">Modalidades de Transporte</h2>
                     <p class="section-subtitle">Dimensionamento de veículos pesados para atender indústrias, e-commerces
-                        e atacadistas em todo o território nacional.</p>
+                        e atacadistas em rotas selecionadas.</p>
                 </div>
 
                 <div class="cards-grid">
@@ -272,13 +272,45 @@
                     <article class="card">
                         <div class="card-icon">🚢</div>
                         <h3>Rodofluvial Região Norte</h3>
-                        <p>Integração de balsas com monitoramento via satélite em tempo real para Manaus (AM), Belém
+                        <p>Integração demonstrativa de balsas para Manaus (AM), Belém
                             (PA), Porto Velho (RO) e Macapá (AP).</p>
                     </article>
                 </div>
             </div>
         </section>
 
+
+
+        <section id="motoristas" class="motoristas-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Gestão Demonstrativa de Frota</span>
+                    <h2 class="section-title">Painel de Motoristas</h2>
+                    <p class="section-subtitle">Cadastro demonstrativo salvo apenas neste navegador (localStorage). Não é sistema operacional real.</p>
+                </div>
+                <div class="kpi-grid">
+                    <div class="tele-card"><span>Total</span><strong id="kpi-total">0</strong></div>
+                    <div class="tele-card"><span>Disponíveis</span><strong id="kpi-disponiveis">0</strong></div>
+                    <div class="tele-card"><span>Em rota</span><strong id="kpi-em-rota">0</strong></div>
+                </div>
+                <form id="form-motorista" class="motorista-form">
+                    <div class="form-row">
+                        <div class="form-group"><label for="mot-nome">Nome</label><input id="mot-nome" maxlength="80" required autocomplete="off"></div>
+                        <div class="form-group"><label for="mot-cnh">CNH</label><select id="mot-cnh"><option>A</option><option>B</option><option>C</option><option selected>D</option><option>E</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="mot-placa">Placa</label><input id="mot-placa" maxlength="8" required autocomplete="off" placeholder="ABC1D23"></div>
+                        <div class="form-group"><label for="mot-veiculo">Veículo</label><select id="mot-veiculo"><option>Caminhão Truck</option><option>Carreta Baú / Sider</option><option>VUC</option><option>Toco</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="mot-rota">Rota / base</label><input id="mot-rota" maxlength="120" required autocomplete="off"></div>
+                    <button type="submit" class="btn-primary">Adicionar motorista</button>
+                </form>
+                <div class="form-group motorista-filtro"><label for="filtro-status">Filtrar por status</label>
+                    <select id="filtro-status"><option>Todos</option><option>Disponível</option><option>Em Rota</option><option>Manutenção</option></select>
+                </div>
+                <div id="lista-motoristas" class="lista-motoristas"></div>
+            </div>
+        </section>
 
         <section id="contato" class="contato-section">
             <div class="container contato-box">
@@ -290,10 +322,11 @@
 
                 <form class="form-suporte" action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="47b2d5b5-74e0-4f42-8499-b7408c00efed">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
                     <input type="hidden" name="subject" value="Novo Contato via Site - TransLog">
-                    <input type="text" name="nome" placeholder="Seu nome" required>
-                    <input type="email" name="email" placeholder="Seu e-mail" required>
-                    <textarea name="mensagem" rows="3" placeholder="Como podemos ajudar com sua carga?"
+                    <input type="text" name="nome" placeholder="Seu nome" maxlength="120" autocomplete="name" required>
+                    <input type="email" name="email" placeholder="Seu e-mail" maxlength="160" autocomplete="email" required>
+                    <textarea name="mensagem" rows="3" placeholder="Como podemos ajudar com sua carga?" maxlength="2000"
                         required></textarea>
                     <button type="submit" class="btn-primary">Enviar Mensagem</button>
                 </form>
@@ -307,9 +340,8 @@
             style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
             <div>
                 <a href="#inicio" class="logo" style="font-size: 22px;">Trans<span>Log</span></a>
-                <p style="margin-top: 8px; font-size: 13px;">TransLog Express S.A. • CNPJ: 45.892.104/0001-92</p>
-                <p style="font-size: 12px; color: #64748B;">Matriz Operacional: Salvador - BA | Filiais em SP, RJ, PR e
-                    AM</p>
+                <p style="margin-top: 8px; font-size: 13px;">TransLog Express — projeto demonstrativo de logística</p>
+                <p style="font-size: 12px; color: #64748B;">Base de apresentação: Salvador - BA | Rotas demonstrativas selecionadas</p>
             </div>
             <div style="text-align: right;">
                 <p style="color: #CBD5E1; font-weight: 600;">Central de Cargas: (71) 98476-5758</p>
@@ -478,6 +510,17 @@
                 } catch (e) {
                     console.warn(e);
                 }
+                // Fallback rodoviário: estimativa em linha reta, nunca rota fluvial nem km antigo.
+                const rad = (g) => g * Math.PI / 180;
+                const dLat = rad(pDest.lat - pOrig.lat), dLng = rad(pDest.lng - pOrig.lng);
+                const a = Math.sin(dLat/2)**2 + Math.cos(rad(pOrig.lat)) * Math.cos(rad(pDest.lat)) * Math.sin(dLng/2)**2;
+                distanciaCalculadaKm = Math.max(1, Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)) * 1.25));
+                tempoCalculadoHoras = Math.max(1, Math.round(distanciaCalculadaKm / 60));
+                const linhaEstimada = L.polyline([[pOrig.lat,pOrig.lng],[pDest.lat,pDest.lng]], { color: cor, weight: 5, opacity: 0.9, dashArray: '8, 8' });
+                routeLayer.addLayer(linhaEstimada);
+                map.fitBounds(linhaEstimada.getBounds(), { padding: [40, 40] });
+                document.getElementById('hudKm').innerText = `ESTIMATIVA RODOVIÁRIA: ${distanciaCalculadaKm.toLocaleString('pt-BR')} KM`;
+                return;
             }
 
             document.getElementById('hudKm').innerText = "TRAÇANDO CALHA FLUVIAL...";
@@ -565,9 +608,9 @@
                 : '2 Terminais de Atracação Portuária';
 
             document.getElementById('valFretePeso').innerText = brl(fretePeso * mult);
-            document.getElementById('valAdVal').innerText = brl(adValorem);
-            document.getElementById('valGris').innerText = brl(gris);
-            document.getElementById('valTaxas').innerText = brl(taxas);
+            document.getElementById('valAdVal').innerText = brl(adValorem * mult);
+            document.getElementById('valGris').innerText = brl(gris * mult);
+            document.getElementById('valTaxas').innerText = brl(taxas * mult);
             document.getElementById('valTotalFinal').innerText = brl(total);
 
             document.getElementById('hiddenCotacaoDados').value = `
@@ -591,7 +634,7 @@
             if (input === 'TL1001BR') {
                 box.innerHTML = `
                     <div style="border-left: 3px solid var(--neon-green); padding-left: 12px;">
-                        <span style="color: var(--neon-green); font-weight: bold;">● CARGA RODOVIÁRIA EM TRÂNSITO</span>
+                        <span style="color: var(--neon-green); font-weight: bold;">● DEMONSTRAÇÃO — CARGA RODOVIÁRIA EM TRÂNSITO</span>
                         <h4 style="margin: 4px 0;">Volvo FH 540 • Placa: LOG-2026</h4>
                         <p><strong>Rota:</strong> São Paulo (SP) ➔ Salvador (BA)</p>
                         <p><strong>Localização Atual:</strong> BR-116 Km 820 (Vitória da Conquista - BA)</p>
@@ -601,7 +644,7 @@
             } else if (input === 'TL2026BA') {
                 box.innerHTML = `
                     <div style="border-left: 3px solid #00E5FF; padding-left: 12px;">
-                        <span style="color: #00E5FF; font-weight: bold;">● CONVOI RODOFLUVIAL RASTREADO VIA SATÉLITE</span>
+                        <span style="color: #00E5FF; font-weight: bold;">● DEMONSTRAÇÃO — CONVOI RODOFLUVIAL</span>
                         <h4 style="margin: 4px 0;">Balsa TransLog 08 • Rio Amazonas</h4>
                         <p><strong>Rota:</strong> Belém (PA) ➔ Manaus (AM)</p>
                         <p><strong>Localização Atual:</strong> Proximidades de Parintins (AM) • Calado: 4.2m</p>
@@ -619,6 +662,7 @@
             tracarRotaReal();
         });
     </script>
+    <script src="scripts.js"></script>
 </body>
 
 </html>
